@@ -14,10 +14,10 @@ let $T_j$ be the set of periods in which forecaster $j$ submitted a forecast, an
 $\theta_j = \E[X_{t,j}]$, assumed not to depend on $t$ (it suffices that
 $\E[X_{t,j}-X_{t,k}]$ does not). For an ordered pair of forecasters $(j,k)$, let
 $\Tjk = T_j \cap T_k$ be the set of periods in which both submitted a forecast,
-with $\njk = |\Tjk|$ (pairs with $\njk < 2$ are dropped). The panel is
-\emph{unbalanced}: forecasters enter and exit, so different pairs are observed on
-different, partially overlapping windows. Figure~\ref{fig:panel-balance} shows how
-the observation pattern determines the overlap $T_{jk}$ and its size $n_{jk}$.
+with $\njk = |\Tjk|$ (pairs with $\njk < 2$ are dropped). A panel is
+\emph{unbalanced} when forecasters are observed in different sets of periods.
+Figure~\ref{fig:panel-balance} shows how this observation pattern can make
+the overlap $T_{jk}$ and its size $n_{jk}$ vary across pairs.
 
 \figPanelBalance
 
@@ -76,17 +76,11 @@ The procedure of \citet{mogstad2024} takes an estimate of the covariance of
 $\hat\theta$, which enters only through the joint law of the studentized contrasts, and
 returns simultaneous rank confidence sets. I supply that law either through a level
 covariance $\Sh$ or directly through a contrast covariance $\Omegahat$, and use the
-procedure unchanged. My contribution is confined to two upstream steps, the construction
-of the objects that procedure consumes:
-\begin{equation*}
-  X_{t,j}\;\xrightarrow{\text{difference}}\;d^{jk}_t
-  \;\xrightarrow[\text{(contribution, Ch.\,\ref{ch:serial})}]{\text{HAC}}\;\seNW{jk}
-  \;\xrightarrow[\text{(contribution, Ch.\,\ref{ch:cross})}]{\text{covariance}}\;\Sh \text{ or } \Omegahat
-  \;\xrightarrow{\text{simulate}}\;\text{studentized max null}
-  \;\xrightarrow{\text{stepdown}}\;\rankci{j}.
-\end{equation*}
-The covariance step faces one complication: the simulation-based critical value
-(Chapter~\ref{ch:downstream}) requires a full covariance matrix, not just the pairwise
-standard errors, and that matrix must be built without reintroducing the common shock
-removed in \eqref{eq:cancel}. Chapters~\ref{ch:serial} and~\ref{ch:cross} develop the
-two steps; the rest is the procedure of \citet{mogstad2024}.
+procedure unchanged. My contribution is confined to two upstream steps.
+Chapter~\ref{ch:serial} estimates pairwise HAC standard errors $\seNW{jk}$ from
+the loss difference series $d^{jk}_t$. Chapter~\ref{ch:cross} constructs a full
+covariance for simulation without reintroducing the common shock removed in
+\eqref{eq:cancel}. The \MDS{} route reconstructs $\Sh$ from the pairwise standard
+errors, while the direct route estimates $\Omegahat$ from the difference series
+themselves. Figure~\ref{fig:contrast-covariance-routes} shows how the two routes
+feed into the simulation and stepdown procedure of Chapter~\ref{ch:downstream}.
